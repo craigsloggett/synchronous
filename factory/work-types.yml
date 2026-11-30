@@ -1,0 +1,19 @@
+# Each pull request has exactly one work type, set by its label. A pull request
+# may only change files that match its work type's paths.
+
+spec:
+  description: Product brief, glossary, and ADRs.
+  paths:
+    - docs/**
+    - README.md
+
+factory:
+  description: Lint configuration, CI, ownership, and these work types.
+  paths:
+    - .gitignore
+    - .github/**
+    - .vale.ini
+    - .vale/**
+    - .rumdl.toml
+    - .yamllint.yml
+    - factory/**

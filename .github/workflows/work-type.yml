@@ -1,0 +1,42 @@
+name: Work Type
+
+on:
+  pull_request:
+    types:
+      - opened
+      - synchronize
+      - reopened
+      - labeled
+      - unlabeled
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: sh
+
+jobs:
+  work-type:
+    name: Work Type
+    runs-on: ubuntu-24.04
+    env:
+      BASE: ${{ github.event.pull_request.base.sha }}
+      HEAD: ${{ github.event.pull_request.head.sha }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      # Run the check and the work types from the base branch, so a pull request
+      # can't loosen the rules it's checked against.
+      - name: Checkout Base Branch
+        run: git worktree add --detach "${RUNNER_TEMP}/base" "${BASE}"
+
+      - name: Read Pull Request Labels
+        run: jq -r '.pull_request.labels[].name' "${GITHUB_EVENT_PATH}" >"${RUNNER_TEMP}/labels"
+
+      - name: Check Changed Paths
+        working-directory: ${{ runner.temp }}/base
+        run: sh .github/scripts/check-work-type.sh factory/work-types.yml "${BASE}" "${HEAD}" <"${RUNNER_TEMP}/labels"
