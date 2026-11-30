@@ -2,4 +2,7 @@
 # directories listed below in the repo.
 
 /.github/       @craigsloggett
+/.vale.ini      @craigsloggett
+/.vale/         @craigsloggett
+
 /docs/          @craigsloggett
