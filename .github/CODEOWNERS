@@ -1,10 +1,12 @@
 # These owners will be the default owners for files in the
 # directories listed below in the repo.
 
+/.gitignore     @craigsloggett
 /.github/       @craigsloggett
 /.vale.ini      @craigsloggett
 /.vale/         @craigsloggett
 /.rumdl.toml    @craigsloggett
+/.yamllint.yml  @craigsloggett
 
 /docs/          @craigsloggett
 /factory/       @craigsloggett
