@@ -4,5 +4,6 @@
 /.github/       @craigsloggett
 /.vale.ini      @craigsloggett
 /.vale/         @craigsloggett
+/.rumdl.toml    @craigsloggett
 
 /docs/          @craigsloggett
