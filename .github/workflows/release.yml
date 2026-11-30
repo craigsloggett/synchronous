@@ -1,0 +1,26 @@
+name: Release
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: GitHub
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Create a GitHub Release
+        uses: craigsloggett/create-github-release@ca381e65d8d9bc17c1ce58c4bd8c54d8381d064b # v1.1.0
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
