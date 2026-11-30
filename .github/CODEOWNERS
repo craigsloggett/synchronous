@@ -1,0 +1,4 @@
+# These owners will be the default owners for files in the
+# directories listed below in the repo.
+
+/.github/       @craigsloggett
