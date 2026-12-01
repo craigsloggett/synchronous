@@ -26,8 +26,30 @@ jobs:
           VALE_SHA256: 00356ae1bacd1160aa415664f3ed0d34ce9ef5319c61d31123a97366ea1a2f64
         run: sh .github/scripts/install-vale.sh
 
+      - name: Restore Vale Packages
+        id: vale-cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            .vale/styles/
+            !.vale/styles/Global
+            !.vale/styles/config/views
+            !.vale/styles/config/vocabularies
+          key: vale-packages-${{ runner.os }}-${{ hashFiles('.vale.ini') }}
+
       - name: Sync Vale Packages
+        if: steps.vale-cache.outputs.cache-hit != 'true'
         run: vale --no-global sync
+
+      - name: Save Vale Packages
+        if: steps.vale-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            .vale/styles/ai-tells
+            .vale/styles/write-good
+            .vale/styles/config/templates
+          key: ${{ steps.vale-cache.outputs.cache-primary-key }}
 
       - name: Lint Prose
         run: vale --no-global .
