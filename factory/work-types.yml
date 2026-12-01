@@ -8,7 +8,9 @@ spec:
     - README.md
 
 factory:
-  description: Lint configuration, CI, ownership, and these work types.
+  description: >-
+    Lint configuration, CI, ownership, agent instructions, Rust tooling, and
+    these work types.
   paths:
     - .gitignore
     - .github/**
@@ -17,3 +19,16 @@ factory:
     - .rumdl.toml
     - .yamllint.yml
     - factory/**
+    # Rust Tooling
+    - Cargo.toml
+    - Cargo.lock
+    - clippy.toml
+    - deny.toml
+    - rust-toolchain.toml
+    - xtask/**
+
+implementation:
+  description: Engine, CLI, and simulation code and tests.
+  paths:
+    - crates/**
+    - Cargo.lock

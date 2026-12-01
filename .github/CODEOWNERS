@@ -1,12 +1,19 @@
 # These owners will be the default owners for files in the
 # directories listed below in the repo.
 
-/.gitignore     @craigsloggett
-/.github/       @craigsloggett
-/.vale.ini      @craigsloggett
-/.vale/         @craigsloggett
-/.rumdl.toml    @craigsloggett
-/.yamllint.yml  @craigsloggett
+/.gitignore             @craigsloggett
+/.github/               @craigsloggett
+/.vale.ini              @craigsloggett
+/.vale/                 @craigsloggett
+/.rumdl.toml            @craigsloggett
+/.yamllint.yml          @craigsloggett
 
-/docs/          @craigsloggett
-/factory/       @craigsloggett
+/docs/                  @craigsloggett
+/factory/               @craigsloggett
+
+# Rust Tooling
+/Cargo.toml             @craigsloggett
+/clippy.toml            @craigsloggett
+/deny.toml              @craigsloggett
+/rust-toolchain.toml    @craigsloggett
+/xtask/                 @craigsloggett
