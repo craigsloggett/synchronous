@@ -19,6 +19,7 @@ factory:
     - .rumdl.toml
     - .yamllint.yml
     - factory/**
+    - CLAUDE.md
     # Rust Tooling
     - Cargo.toml
     - Cargo.lock

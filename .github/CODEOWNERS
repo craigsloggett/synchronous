@@ -7,6 +7,7 @@
 /.vale/                 @craigsloggett
 /.rumdl.toml            @craigsloggett
 /.yamllint.yml          @craigsloggett
+/CLAUDE.md              @craigsloggett
 
 /docs/                  @craigsloggett
 /factory/               @craigsloggett
