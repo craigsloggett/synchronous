@@ -10,7 +10,7 @@ spec:
 factory:
   description: >-
     Lint configuration, CI, ownership, agent instructions, Rust tooling, and
-    these work types.
+    work types.
   paths:
     - .gitignore
     - .github/**

@@ -7,3 +7,6 @@
 /.vale/styles/config/*
 !/.vale/styles/config/views/
 !/.vale/styles/config/vocabularies/
+
+# Ignore Cargo build output.
+/target/
