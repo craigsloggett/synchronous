@@ -24,5 +24,11 @@ accounts, relays, or cloud. It has a Rust engine and thin platform shells.
 
 ## Current State
 
-The repository holds specs and lint gates, and no code yet. The first task is
-factory work, the Cargo workspace skeleton and its lint gates.
+The repository holds specs, lint gates, and a Cargo workspace with one member.
+That member, `xtask`, is a stub, and the workspace doesn't contain any product
+code yet. Pull requests must pass the `Format`, `Clippy`, `Dependencies`, and
+`Test` checks, and `deny.toml` bans the crates ADR-0003 rules out.
+
+The next task is `implementation` work, the empty `engine`, `cli`, and `sim`
+crates under `crates/`. They don't join the workspace until a `factory` pull
+request adds `crates/*` to `members` in `Cargo.toml`.
