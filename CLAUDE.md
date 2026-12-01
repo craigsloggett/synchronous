@@ -24,11 +24,11 @@ accounts, relays, or cloud. It has a Rust engine and thin platform shells.
 
 ## Current State
 
-The repository holds specs, lint gates, and a Cargo workspace with one member.
-That member, `xtask`, is a stub, and the workspace doesn't contain any product
-code yet. Pull requests must pass the `Format`, `Clippy`, `Dependencies`, and
-`Test` checks, and `deny.toml` bans the crates ADR-0003 rules out.
+The repository holds specs, lint gates, and a Cargo workspace. Its members are
+`xtask` and every crate under `crates/`: the `engine` and `sim` libraries and
+the `cli` binary. All four are stubs, and the workspace doesn't contain any
+product code yet. A new crate under `crates/` joins the workspace without a
+change to `Cargo.toml`.
 
-The next task is `implementation` work, the empty `engine`, `cli`, and `sim`
-crates under `crates/`. They don't join the workspace until a `factory` pull
-request adds `crates/*` to `members` in `Cargo.toml`.
+Pull requests must pass the `Format`, `Clippy`, `Dependencies`, and `Test`
+checks, and `deny.toml` bans the crates ADR-0003 rules out.
