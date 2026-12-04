@@ -1,0 +1,50 @@
+name: Spec
+description: A change to the brief, the glossary, or an ADR.
+labels:
+  - spec
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind
+      options:
+        - New ADR
+        - ADR that supersedes another
+        - Glossary term
+        - Brief
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: question
+    attributes:
+      label: Question
+      description: The decision to make or the term to define, and what is blocked until it's settled.
+    validations:
+      required: true
+
+  - type: textarea
+    id: constraints
+    attributes:
+      label: Constraints
+      description: The parts of the brief, the glossary, and the accepted ADRs that the answer must fit.
+    validations:
+      required: true
+
+  - type: textarea
+    id: options
+    attributes:
+      label: Options
+      description: The answers already considered, and any that are ruled out.
+
+  - type: textarea
+    id: done
+    attributes:
+      label: Done When
+      description: The files that change and the open questions the change closes.
+      placeholder: |
+        - docs/adr/0005-version-ordering.md exists with status proposed.
+        - The glossary's open question on ordering versions is removed.
+    validations:
+      required: true

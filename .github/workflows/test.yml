@@ -25,3 +25,22 @@ jobs:
 
       - name: Run Tests
         run: cargo test --workspace --locked
+
+  cargo-mutants:
+    name: Mutants
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install Rust Toolchain
+        run: rustup toolchain install
+
+      - name: Install cargo-mutants
+        env:
+          CARGO_MUTANTS_VERSION: 27.1.0
+          CARGO_MUTANTS_SHA256: dfe6dc37d0342c891d2829b5a695aa57c2d0edecef7e7d0399a30cc6e206411e
+        run: sh .github/scripts/install-cargo-mutants.sh
+
+      - name: Run Mutation Tests
+        run: cargo mutants --workspace

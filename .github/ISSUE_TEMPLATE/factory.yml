@@ -1,0 +1,30 @@
+name: Factory
+description: Lint configuration, CI, ownership, agent instructions, Rust tooling, or work types.
+labels:
+  - factory
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: >-
+        What got through that a gate should have caught, or what slows work down. Link the pull request if one
+        shows it.
+    validations:
+      required: true
+
+  - type: textarea
+    id: change
+    attributes:
+      label: Change
+      description: The gate, rule, or instruction to add or change.
+    validations:
+      required: true
+
+  - type: textarea
+    id: verification
+    attributes:
+      label: Verification
+      description: How to show the change works, including an input that must fail.
+    validations:
+      required: true

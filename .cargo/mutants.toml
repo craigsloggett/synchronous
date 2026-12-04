@@ -1,0 +1,2 @@
+# Build and test each mutant against the committed lockfile, as CI does.
+additional_cargo_args = ["--locked"]

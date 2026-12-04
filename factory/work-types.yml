@@ -21,6 +21,7 @@ factory:
     - factory/**
     - CLAUDE.md
     # Rust Tooling
+    - .cargo/**
     - Cargo.toml
     - Cargo.lock
     - clippy.toml

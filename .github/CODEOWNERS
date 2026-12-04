@@ -13,7 +13,10 @@
 /factory/               @craigsloggett
 
 # Rust Tooling
+/.cargo/                @craigsloggett
 /Cargo.toml             @craigsloggett
+/Cargo.lock             @craigsloggett
+/crates/*/Cargo.toml    @craigsloggett
 /clippy.toml            @craigsloggett
 /deny.toml              @craigsloggett
 /rust-toolchain.toml    @craigsloggett

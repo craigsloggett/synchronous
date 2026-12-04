@@ -1,0 +1,54 @@
+name: Implementation
+description: Engine, CLI, or simulation code and tests.
+labels:
+  - implementation
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+      description: What exists when this is done, in one or two sentences.
+    validations:
+      required: true
+
+  - type: textarea
+    id: sources
+    attributes:
+      label: Sources
+      description: >-
+        The accepted ADRs and docs sections this task implements. The task must not need a decision that
+        these don't already make.
+      placeholder: |
+        - ADR-0001, Decision, bullets 2 and 5
+    validations:
+      required: true
+
+  - type: textarea
+    id: terms
+    attributes:
+      label: Glossary Terms
+      description: The glossary terms the code will name. A term that isn't in the glossary needs a spec issue first.
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance
+      description: The tests that must exist and pass, each stated as observable behaviour.
+      placeholder: |
+        - A pairing code is rejected on its second use.
+    validations:
+      required: true
+
+  - type: textarea
+    id: out-of-scope
+    attributes:
+      label: Out of Scope
+      description: Nearby work this task leaves alone.
+
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: New Dependencies
+      description: Crates this task may add, and why each is needed. Leave empty if the task may not add any.

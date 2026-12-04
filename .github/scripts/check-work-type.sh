@@ -53,7 +53,9 @@ count="$(printf '%s\n' "${work_type}" | grep -c '')"
 paths="$(TYPE="${work_type}" yq '.[strenv(TYPE)].paths[]' "${work_types}")"
 patterns="$(printf '%s\n' "${paths}" | sed 's/\*\*/*/g')"
 
-changed="$(git diff --name-only --no-renames "${base}...${head}")"
+# Git quotes and escapes a non-ASCII file name unless core.quotePath is false,
+# and a quoted name doesn't match its pattern.
+changed="$(git -c core.quotePath=false diff --name-only --no-renames "${base}...${head}")"
 outside="$(
   printf '%s\n' "${changed}" | while IFS= read -r file; do
     [ -n "${file}" ] ||
