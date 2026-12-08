@@ -1,0 +1,7 @@
+# SwiftPM output, and the workspace Xcode writes when it opens the package.
+/.build/
+/.swiftpm/
+
+# The engine files build-engine.sh generates, including a staging directory
+# that a killed run leaves behind.
+/Generated*/

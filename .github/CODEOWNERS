@@ -21,3 +21,14 @@
 /deny.toml              @craigsloggett
 /rust-toolchain.toml    @craigsloggett
 /xtask/                 @craigsloggett
+
+# Platform Shells
+/shells/macos/.swiftformat          @craigsloggett
+/shells/macos/.swiftlint.yml        @craigsloggett
+/shells/macos/Package.swift         @craigsloggett
+/shells/android/.editorconfig       @craigsloggett
+/shells/android/lint.xml            @craigsloggett
+/shells/android/gradle/             @craigsloggett
+/shells/android/gradle.properties   @craigsloggett
+/shells/android/*.gradle.kts        @craigsloggett
+/shells/android/*/build.gradle.kts  @craigsloggett

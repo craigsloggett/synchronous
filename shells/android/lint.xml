@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<lint>
+    <!-- Dependabot proposes version updates, so a newer release mustn't fail the build. -->
+    <issue id="AndroidGradlePluginVersion" severity="ignore" />
+    <issue id="GradleDependency" severity="ignore" />
+    <issue id="NewerVersionAvailable" severity="ignore" />
+
+    <!-- The app doesn't have an icon yet. -->
+    <issue id="MissingApplicationIcon" severity="ignore" />
+</lint>

@@ -1,5 +1,5 @@
 name: Implementation
-description: Engine, CLI, or simulation code and tests.
+description: Engine, CLI, simulation, or platform shell code and tests.
 labels:
   - implementation
 body:

@@ -18,6 +18,10 @@ factory:
     - .vale/**
     - .rumdl.toml
     - .yamllint.yml
+    - shells/android/.editorconfig
+    - shells/android/lint.xml
+    - shells/macos/.swiftformat
+    - shells/macos/.swiftlint.yml
     - factory/**
     - CLAUDE.md
     # Rust Tooling
@@ -30,7 +34,8 @@ factory:
     - xtask/**
 
 implementation:
-  description: Engine, CLI, and simulation code and tests.
+  description: Engine, CLI, simulation, and platform shell code and tests.
   paths:
     - crates/**
+    - shells/**
     - Cargo.lock

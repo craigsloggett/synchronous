@@ -1,0 +1,12 @@
+# Gradle and Kotlin build state.
+.gradle/
+.kotlin/
+build/
+
+# Machine-specific settings, such as sdk.dir.
+/local.properties
+
+# Android Studio project files.
+.idea/
+*.iml
+/captures/

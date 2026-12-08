@@ -1,0 +1,6 @@
+# New GitHub-hosted runner labels appear before the workflow lint tool knows
+# them. Declaring these labels here stops it from rejecting them as unknown.
+self-hosted-runner:
+  labels:
+    - ubuntu-26.04
+    - xcode-27

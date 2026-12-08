@@ -1,0 +1,38 @@
+name: Lint Swift Code
+
+description: A composite action for linting Swift code with SwiftFormat and SwiftLint.
+
+inputs:
+  working-directory:
+    description: The directory that holds the Swift code, `.swiftformat`, and `.swiftlint.yml`.
+    default: .
+    required: false
+  swiftformat-version:
+    description: The SwiftFormat release to install.
+    default: 0.64.7
+    required: false
+  swiftformat-sha256:
+    description: The SHA-256 checksum of the `swiftformat_linux.zip` asset of `swiftformat-version`.
+    default: 819aea026e1c630f46b234ed84481e56d9eb3cfe7024cd51b1af55169c8e13bb
+    required: false
+  swiftlint-version:
+    description: The SwiftLint release to install.
+    default: 0.65.1
+    required: false
+  swiftlint-sha256:
+    description: The SHA-256 checksum of the `swiftlint_linux_amd64.zip` asset of `swiftlint-version`.
+    default: caeed6f4a679c35539ffaf124f6c4ab4a8416917f7d8796279dc52b74026059d
+    required: false
+
+runs:
+  using: composite
+  steps:
+    - name: Lint Swift Code
+      run: ${{ github.action_path }}/src/lint-swift.sh
+      shell: sh
+      working-directory: ${{ inputs.working-directory }}
+      env:
+        SWIFTFORMAT_VERSION: ${{ inputs.swiftformat-version }}
+        SWIFTFORMAT_SHA256: ${{ inputs.swiftformat-sha256 }}
+        SWIFTLINT_VERSION: ${{ inputs.swiftlint-version }}
+        SWIFTLINT_SHA256: ${{ inputs.swiftlint-sha256 }}

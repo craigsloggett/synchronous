@@ -1,0 +1,61 @@
+name: Android Shell
+
+on:
+  pull_request:
+    paths:
+      - .github/workflows/android.yml
+      - Cargo.lock
+      - Cargo.toml
+      - crates/**
+      - rust-toolchain.toml
+      - shells/android/**
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: sh
+
+jobs:
+  android:
+    name: Android
+    runs-on: ubuntu-26.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install Java
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Install Rust Toolchain
+        run: rustup toolchain install
+
+      - name: Install Android Rust Targets
+        run: rustup target add aarch64-linux-android x86_64-linux-android
+
+      - name: Install cargo-ndk
+        env:
+          CARGO_NDK_VERSION: 4.1.2
+        run: cargo install cargo-ndk --version "${CARGO_NDK_VERSION}" --locked
+
+      # These versions must match the compile SDK in app/build.gradle.kts and the
+      # NDK version in the version catalog.
+      - name: Install Android SDK Packages
+        run: >-
+          "${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager" --install
+          "platforms;android-37.1" "ndk;30.0.16248370"
+
+      - name: Set Up Gradle
+        uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+
+      # Only the release build runs R8, so only it catches a missing JNA keep
+      # rule.
+      - name: Build And Lint
+        working-directory: shells/android
+        run: ./gradlew lint assembleDebug assembleRelease

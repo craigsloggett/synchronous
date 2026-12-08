@@ -1,0 +1,38 @@
+name: macOS Shell
+
+on:
+  pull_request:
+    paths:
+      - .github/workflows/macos.yml
+      - Cargo.lock
+      - Cargo.toml
+      - crates/**
+      - rust-toolchain.toml
+      - shells/macos/**
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: sh
+
+jobs:
+  macos:
+    name: macOS
+    # Package.swift needs Swift 6.4. The xcode-27 image has it.
+    runs-on: xcode-27
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install Rust Toolchain
+        run: rustup toolchain install
+
+      - name: Build Engine
+        run: sh shells/macos/build-engine.sh
+
+      - name: Build App
+        run: swift build --package-path shells/macos

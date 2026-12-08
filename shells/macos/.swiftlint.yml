@@ -1,0 +1,91 @@
+included:
+  - Sources
+disabled_rules:
+  - line_length
+  - opening_brace
+  - trailing_comma
+opt_in_rules:
+  - accessibility_trait_for_button
+  - array_init
+  - comma_inheritance
+  - conditional_returns_on_newline
+  - convenience_type
+  - discarded_notification_center_observer
+  - discouraged_assert
+  - discouraged_none_name
+  - discouraged_optional_boolean
+  - empty_collection_literal
+  - empty_string
+  - fallthrough
+  - fatal_error_message
+  - file_name
+  - file_name_no_space
+  - force_unwrapping
+  - identical_operands
+  - implicitly_unwrapped_optional
+  - last_where
+  - legacy_multiple
+  - local_doc_comment
+  - lower_acl_than_parent
+  - missing_docs
+  - no_extension_access_modifier
+  - non_overridable_class_declaration
+  - number_separator
+  - optional_enum_case_matching
+  - pattern_matching_keywords
+  - period_spacing
+  - prefer_self_in_static_references
+  - prefer_self_type_over_type_of_self
+  - private_swiftui_state
+  - raw_value_for_camel_cased_codable_enum
+  - redundant_nil_coalescing
+  - reduce_into
+  - return_value_from_void_function
+  - static_operator
+  - superfluous_else
+  - toggle_bool
+  - unavailable_function
+  - unneeded_escaping
+  - unowned_variable_capture
+  - untyped_error_in_catch
+  - unused_parameter
+  - yoda_condition
+analyzer_rules:
+  - unused_declaration
+  - unused_import
+custom_rules:
+  comment_line_length:
+    name: Comment Line Length
+    regex: ^[^\n]{101,}
+    match_kinds:
+      - comment
+      - comment.mark
+      - comment.url
+      - doccomment
+      - doccomment.field
+    message: Comments wrap at 100 columns.
+  em_dash:
+    name: Em Dash
+    regex: \x{2014}|\s\x{2013}\s
+    message: Prose reads with commas or parentheses, not em dashes or spaced en dashes.
+file_length:
+  warning: 500
+function_body_length:
+  warning: 65
+nesting:
+  ignore_typealiases_and_associatedtypes: true
+type_body_length:
+  warning: 350
+unused_import:
+  allowed_transitive_imports:
+    - module: Foundation
+      allowed_transitive_imports:
+        - CoreFoundation
+        - CoreGraphics
+        - Darwin
+        - _DarwinFoundation2
+        - Dispatch
+        - ObjectiveC
+    - module: OSLog
+      allowed_transitive_imports:
+        - os

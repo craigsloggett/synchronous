@@ -12,6 +12,7 @@ allow = [
   "BSD-2-Clause",
   "BSD-3-Clause",
   "ISC",
+  "MPL-2.0",
   "Unicode-3.0",
 ]
 
@@ -25,6 +26,9 @@ deny = [
   { crate = "native-tls", reason = "ADR-0003 picks rustls with aws-lc-rs as the crypto provider." },
   { crate = "snow", reason = "ADR-0003 rejects Noise." },
   { crate = "spake2", reason = "ADR-0003 picks CPace as the pairing PAKE." },
+]
+skip = [
+  { crate = "syn@2", reason = "UniFFI's dependencies still use syn 2 for proc macros, which run only at build time." },
 ]
 
 [sources]
