@@ -13,7 +13,7 @@ permissions:
 jobs:
   title:
     name: Semantic Title
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     steps:
       - name: Lint Pull Request Title
         uses: craigsloggett/lint-pull-request-title@d21a57f48558d718c8591d3c86249b70797eb350 # v1.0.0
